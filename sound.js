@@ -21,7 +21,7 @@ var PROG = [[41, 48, [53, 57, 60, 64]], [41, 48, [53, 57, 60, 64]], [43, 50, [55
             [45, 52, [55, 60, 64, 67]], [50, 45, [54, 60, 62, 66]], [43, 50, [55, 58, 62, 65]], [48, 43, [52, 58, 60, 64]]];
 var COMP = [[0, 3, 6, 10, 12], [2, 6, 8, 11, 14]];
 // website level: ambience felt, not heard (website standard -32 LUFS on the page, see BUILD-BRIEF "Sound"; the video is normalised to -18 separately)
-var LIVE_GAIN = 0.43;
+var LIVE_GAIN = 0.4;
 var BPM = 92, ST = 60 / BPM / 4;
 
 /* r12: the noise beds are pure arithmetic - computed at idle after load, so starting the engine inside the first touch costs ~nothing */
@@ -108,13 +108,13 @@ function Engine(ctx) {
     var g = ctx.createGain(); g.gain.value = g0; s.connect(bq); bq.connect(g); g.connect(to); s.start(0, r() * 2); return g;
   }
   function lfo(param, rate, depth) { var o = ctx.createOscillator(); o.frequency.value = rate; var g = ctx.createGain(); g.gain.value = depth; o.connect(g); g.connect(param); o.start(0); }
-  var roar = loopSrc(BROWN, fireB, 'lowpass', 380, 0.6, 0.55); lfo(roar.gain, 0.23, 0.18); lfo(roar.gain, 0.61, 0.09);
-  var flame = loopSrc(WHITE, fireB, 'bandpass', 1100, 0.6, 0.025); lfo(flame.gain, 0.37, 0.012);
+  var roar = loopSrc(BROWN, fireB, 'lowpass', 520, 0.6, 0.4);   /* r13b: a phone speaker plays nothing under ~400 Hz - less rumble, more of the flame and crackle it can play */ lfo(roar.gain, 0.23, 0.18); lfo(roar.gain, 0.61, 0.09);
+  var flame = loopSrc(WHITE, fireB, 'bandpass', 1300, 0.7, 0.07); lfo(flame.gain, 0.37, 0.03);
   [[300, 0.5, 0.42, 2.2], [620, 0.33, 0.3, 3.1], [1250, 0.18, 0.16, 4.3], [2400, 0.03, 0.025, 5.2]].forEach(function (L, i) {
     var g = loopSrc(i % 2 ? WHITE : BROWN, nightB, 'bandpass', L[0], 1.6, L[1]); lfo(g.gain, L[3], L[2] * 0.35); lfo(g.gain, 0.17 + i * 0.07, L[2] * 0.4);
   });
   function crackle(t) { var p = r() * 1.4 - 0.7, big = r() < 0.12;
-    noise(fireB, t, big ? 0.05 : 0.012 + r() * 0.02, 'highpass', 1200 + r() * 3000, 900 + r() * 1500, 0.8, (big ? 0.38 : 0.16 + r() * 0.2), 0.001, null, p); }
+    noise(fireB, t, big ? 0.05 : 0.012 + r() * 0.02, 'highpass', 1200 + r() * 3000, 900 + r() * 1500, 0.8, (big ? 0.62 : 0.28 + r() * 0.3), 0.001, null, p); }
   function chink(t) { var f = 2400 + r() * 1800, p = r() * 1.6 - 0.8, v = 0.025 + r() * 0.03;
     [1, 1.47, 2.09, 2.76].forEach(function (h, i) { osc(nightB, t, 'sine', f * h, f * h, 0, 0.001, v / (1 + i), 0.5 / (1 + i * 0.6), p); }); }
   function cricket(t) { var p = r() * 1.2 - 0.6; for (var i = 0; i < 3; i++) osc(nightB, t + i * 0.045, 'sine', 4300, 4300, 0, 0.004, 0.012, 0.02, p); }
@@ -160,7 +160,8 @@ function Engine(ctx) {
     else if (k === 'frost') { noise(sfx, t, 1.1, 'bandpass', 8500, 9500, 3, 0.035, 0.3); bell(t + 0.1, 2637, 0.018, 0.9); }
   };
 
-  E.hello = function (t) { E.whoosh(t, 0.7, true); E.land(t + 0.55); };
+  /* r13b: the first-touch hello must be heard on a phone speaker (the old whoosh + 44-120 Hz thud measured -45 LUFS through a phone filter = silence on his iPhone): a soft air rise + a warm two-note bell in the band a phone plays */
+  E.hello = function (t) { noise(sfx, t, 0.7, 'bandpass', 420, 2600, 1.1, 0.16, 0.3, null, 0); bell(t + 0.1, 1046.5, 0.2, 1.6); bell(t + 0.22, 1568, 0.15, 1.8); bell(t + 0.22, 1318.5, 0.06, 1.4); };
 
   var scenes = [[0, 'home']];
   function sceneAt(t) { var n = 'home'; for (var i = 0; i < scenes.length; i++) if (scenes[i][0] <= t + 1) n = scenes[i][1]; return n; }
@@ -168,7 +169,7 @@ function Engine(ctx) {
     mus.gain.setTargetAtTime(L[0], t, tc); nightB.gain.setTargetAtTime(L[2], t, tc); };
   // the oven is the heartbeat of the page: always there, loud at the fire, low elsewhere (follows the scroll)
   E.fire = function (t, v) { fireB.gain.setTargetAtTime(v, t, 0.35); };
-  E.begin = function (t) { t0 = t; master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(LIVE_GAIN, t + 0.6); };
+  E.begin = function (t) { t0 = t; master.gain.setValueAtTime(0, t); master.gain.linearRampToValueAtTime(LIVE_GAIN, t + 0.05); };   /* r13b: 50 ms, not 600 - the hello is not swallowed by the fade */
   E.mute = function (m, t) { master.gain.setTargetAtTime(m ? 0 : LIVE_GAIN, t, 0.12); };
 
   // scheduler: music steps + random beds, up to time b (a cursor that never repeats or skips)
@@ -191,7 +192,9 @@ var logMode = !!W.__vt, ctx = null, eng = null, iv = null;
 if (logMode) W.__sndlog = [];
 function now() { return logMode ? performance.now() / 1000 : (ctx ? ctx.currentTime + 0.02 : 0); }
 /* the ONE AudioContext, made lazily inside the first touch (sound-unlock.js calls this, then start) */
-S.ac = function () { if (logMode) return null; if (!ctx) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null; ctx = new AC({ latencyHint: 'playback' }); } return ctx; };
+S.ac = function () { if (logMode) return null; if (!ctx) { var AC = W.AudioContext || W.webkitAudioContext; if (!AC) return null;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   /* r13b (as Africell): the iPhone playback session is set BEFORE the context exists */
+  try { ctx = new AC({ latencyHint: 'interactive' }); } catch (e) { try { ctx = new AC(); } catch (e2) { return null; } } } return ctx; };
 S.start = function () {
   if (S.on) return; S.on = true;
   if (logMode) { W.__sndlog.push({ t: now(), cmd: 'begin', scene: S._scene || 'home' }); return; }
