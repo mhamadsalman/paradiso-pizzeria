@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1205r14a">
+<meta name="build" content="1205r15s">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
@@ -34,6 +34,8 @@
   function desk() { if (dead || eng()) release(); }
   function ts(e) {
     halt(); if (id !== null) return;
+    /* a tool panel over the page (the ?mix=1 mixer, data-fs-skip) keeps its own touches */
+    if (e.target && e.target.closest && e.target.closest('[data-fs-skip]')) return;
     var t = e.changedTouches[0]; id = t.identifier; x0 = t.clientX; y0 = t.clientY; s0 = top(); moved = false; S = [[T(e), y0]];
     /* the sound engine is built while the finger lands (silent, suspended), so the lift has nothing heavy left: resume and play */
     if (!pre && eng() && eng().ac) { pre = true; try { eng().ac(); } catch (x) { /* */ } }
@@ -731,9 +733,10 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <button class="btn ivory" type="submit"><span>Save</span></button><p class="consent" id="numnow"></p></form>
 </div>
 
-<script src="js/afscroll.js?v=1205r14a"></script>
-<script src="js/sound-unlock.js?v=1205r14a"></script>
-<script src="sound.js?v=1205r14a"></script>
+<script src="js/afscroll.js?v=1205r15s"></script>
+<script src="js/sound-unlock.js?v=1205r15s"></script>
+<script src="js/site-sound-mix.js?v=1205r15s"></script>
+<script src="js/sound-recipe.js?v=1205r15s"></script>
 <script>
 (function(){
   var body=document.body,started=false,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
