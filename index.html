@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1204r13b">
+<meta name="build" content="1205r14a">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
@@ -479,13 +479,37 @@ footer p{color:var(--muted);font-size:14px;margin-top:12px}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Paradiso Pizzeria","alternateName":"Paradiso Bar & Restaurant","servesCuisine":["Pizza","Italian","Seafood","Gambian"],"priceRange":"D350-D1450","telephone":"+220877779333","address":{"@type":"PostalAddress","streetAddress":"Senegambia Strip","addressLocality":"Kololi","addressCountry":"GM"},"geo":{"@type":"GeoCoordinates","latitude":13.4415011,"longitude":-16.7207525},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:59"}],"acceptsReservations":true,"hasMenu":"#menu","sameAs":["https://www.facebook.com/Paradiso.Pizzeria.Gambia"]}</script>
+<style id="r14">/* r14 iPhone fixes (owner's iPhone, booking section, «Out of line») */
+/* 1-2: every date / time / select box drawn by us, not by iOS: same width, same left text, same padding */
+.form label{min-width:0}
+.form .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.form input,.form select,.form textarea{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:0;display:block;text-align:left;line-height:1.25;min-height:52px}
+.form input[type="date"],.form input[type="time"]{display:flex;align-items:center;justify-content:flex-start}
+.form input::-webkit-date-and-time-value{text-align:left;margin:0;padding:0;min-height:1.25em}
+.form input::-webkit-datetime-edit{padding:0}
+.form input::-webkit-calendar-picker-indicator{margin:0 0 0 auto;opacity:.6;filter:invert(1)}
+.form select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a59c90' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
+.form select option{background:#14110f;color:var(--ivory)}
+/* 3: the header is solid the moment it is drawn - nothing reads through it */
+.top.solid{background:#060505!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){@media (hover:hover) and (min-width:960px){.top.solid{background:rgba(6,5,5,.94)!important;-webkit-backdrop-filter:blur(18px) saturate(1.2)!important;backdrop-filter:blur(18px) saturate(1.2)!important}}}
+/* 4: the last content always clears the bottom bar (bar 64 px + 12 px gap + the home indicator) */
+html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media (max-width:999px){.res{padding-bottom:calc(120px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(124px + env(safe-area-inset-bottom))}body{padding-bottom:0}}
+/* the footer word and lines keep off the phone's edges (the spinning pizza O ran past the right edge) */
+@media (max-width:999px){.fword{font-size:clamp(52px,17vw,300px)}footer p{padding:0 var(--pad)}}
+/* the sheet's close button never sits on its title («Order on WhatsApp» ran under the × at 375 px) */
+.sheet h3{padding-right:50px}
+/* 5: the header wordmark is the plain word, set in the first screen's face (the pizza O stays on the first screen) */
+.logo{font-family:"PZ Mark","Bodoni Moda",var(--serif);letter-spacing:.08em;font-size:21px}
+</style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
 <header class="top" id="top">
-  <a class="logo" href="#home" aria-label="Paradiso, back to top">PARADIS<span class="o"></span></a>
+  <a class="logo" href="#home" aria-label="Paradiso, back to top">PARADISO</a>
   <nav class="nav"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#night">Nights</a><a href="#visit">Visit</a></nav>
   <div class="tr"><button class="btn ivory sm" data-open="book"><span>Reserve</span></button>
   <a class="mlink" href="#menu">Menu</a></div>
@@ -707,9 +731,9 @@ footer p{color:var(--muted);font-size:14px;margin-top:12px}
     <button class="btn ivory" type="submit"><span>Save</span></button><p class="consent" id="numnow"></p></form>
 </div>
 
-<script src="js/afscroll.js?v=1204r13b"></script>
-<script src="js/sound-unlock.js?v=1204r13b"></script>
-<script src="sound.js?v=1204r13b"></script>
+<script src="js/afscroll.js?v=1205r14a"></script>
+<script src="js/sound-unlock.js?v=1205r14a"></script>
+<script src="sound.js?v=1205r14a"></script>
 <script>
 (function(){
   var body=document.body,started=false,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
