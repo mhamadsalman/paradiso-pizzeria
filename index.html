@@ -2,7 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="1208r17a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paradiso Pizzeria">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Paradiso · Pizzeria &amp; Bar, Senegambia Strip">
+<meta property="og:url" content="https://mhamadsalman.github.io/paradiso-pizzeria/">
+<meta property="og:image" content="https://mhamadsalman.github.io/paradiso-pizzeria/img/og-1208.jpg">
+<meta property="og:image:secure_url" content="https://mhamadsalman.github.io/paradiso-pizzeria/img/og-1208.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PARADISO wordmark beside a Margherita pizza with a slice lifting, on a dark wine background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paradiso · Pizzeria &amp; Bar, Senegambia Strip">
+<meta name="twitter:image" content="https://mhamadsalman.github.io/paradiso-pizzeria/img/og-1208.jpg">
+<meta name="twitter:image:alt" content="PARADISO wordmark beside a Margherita pizza with a slice lifting, on a dark wine background">
+<meta name="build" content="1208r17b">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="artifact-thumbnail" href="img/thumb.jpg">
@@ -503,13 +518,6 @@ footer p{color:var(--muted);font-size:14px;margin-top:12px}
   .rvl>span{transform:none!important}.sign .tube{stroke-dashoffset:0!important;fill:#ffe6f3!important}.sign .lightg{opacity:1!important}
 }
 </style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Paradiso · Pizzeria &amp; Bar, Senegambia Strip">
-<meta property="og:url" content="https://mhamadsalman.github.io/paradiso-pizzeria/">
-<meta property="og:image" content="https://mhamadsalman.github.io/paradiso-pizzeria/img/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Paradiso Pizzeria","alternateName":"Paradiso Bar & Restaurant","servesCuisine":["Pizza","Italian","Seafood","Gambian"],"priceRange":"D350-D1450","telephone":"+220877779333","address":{"@type":"PostalAddress","streetAddress":"Senegambia Strip","addressLocality":"Kololi","addressCountry":"GM"},"geo":{"@type":"GeoCoordinates","latitude":13.4415011,"longitude":-16.7207525},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:59"}],"acceptsReservations":true,"hasMenu":"#menu","sameAs":["https://www.facebook.com/Paradiso.Pizzeria.Gambia"]}</script>
 <style id="r14">/* r14 iPhone fixes (owner's iPhone, booking section, «Out of line») */
 /* 1-2: every date / time / select box drawn by us, not by iOS: same width, same left text, same padding */
@@ -764,15 +772,15 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <button class="btn ivory" type="submit"><span>Save</span></button><p class="consent" id="numnow"></p></form>
 </div>
 
-<script src="js/afscroll.js?v=1208r17a"></script>
-<script src="js/sound-unlock.js?v=1208r17a"></script>
-<script src="js/site-sound-mix.js?v=1208r17a"></script>
-<script src="js/sound-recipe.js?v=1208r17a"></script>
+<script src="js/afscroll.js?v=1208r17b"></script>
+<script src="js/sound-unlock.js?v=1208r17b"></script>
+<script src="js/site-sound-mix.js?v=1208r17b"></script>
+<script src="js/sound-recipe.js?v=1208r17b"></script>
 <script>
 (function(){
   var body=document.body,started=false,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(location.hash==="#still")document.documentElement.classList.add("still");
-  if(/[?&]perf=1/.test(location.search)){var ps=document.createElement("script"),bm=document.querySelector('meta[name="build"]');ps.src="js/perf.js?v=1208r17a"+(bm?"?v="+bm.content:"");document.head.appendChild(ps)}   /* the hidden meter (owner-link playbook) */
+  if(/[?&]perf=1/.test(location.search)){var ps=document.createElement("script"),bm=document.querySelector('meta[name="build"]');ps.src="js/perf.js?v=1208r17b"+(bm?"?v="+bm.content:"");document.head.appendChild(ps)}   /* the hidden meter (owner-link playbook) */
   var SND=window.PzSound||{};function snd(c,a){try{if(SND[c])SND[c](a)}catch(x){}}
   function go(){if(started)return;started=true;setTimeout(function(){body.classList.add("go");snd("intro")},30)}
   var inside=false,fontsOk=false,openEl=document.getElementById("first");
@@ -1304,7 +1312,7 @@ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   pp.innerHTML='<div class="m"><div class="ph"><span>\u2726 PARADISO \u00b7 KOLOLI</span><span>TABLE</span></div><div class="bd"><div class="rt"><span>'+esc(q('input[type="time"]'))+'</span><i class="ln"></i><b>'+esc(day.toUpperCase())+'</b></div><div class="fl"><span><small>GUESTS</small>'+esc(q("select"))+'</span><span><small>NAME</small>'+esc(q('input[type="text"]')||"\u2014")+'</span></div></div></div><div class="st"><div class="ph"><span>SEATS</span></div><div class="big">'+esc(q("select"))+'</div><i class="bc"></i></div>';
   var s=f.querySelector(".send");if(s)s.parentNode.insertBefore(pp,s)})});
 })();</script>
-<script src="js/affordance.js?v=1208r17a" defer></script>
+<script src="js/affordance.js?v=1208r17b" defer></script>
 <script>/* law 45: the site tells you what to do - a scroll nudge on the first screen, a self-demo on the sideways menu chips */
 addEventListener("DOMContentLoaded",function(){if(!window.Afford)return;
  Afford.peek({after:3200,px:110,repeat:6000,until:"firstScroll"});
